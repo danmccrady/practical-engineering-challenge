@@ -8,9 +8,8 @@ export class PricingApiStack extends cdk.Stack {
     super(scope, id, props);
 
     // Environment configuration
-    // TODO: This should be configurable per environment (dev, staging, prod)
-    const environment = 'dev';
-    const timeout = 30; // seconds - could be optimized
+    const environment = process.env.ENVIRONMENT ?? 'dev';
+    const timeout = 10; // seconds - could be optimized
 
     // Lambda function for pricing API
     const pricingFunction = new lambda.Function(this, 'PricingFunction', {

@@ -11,36 +11,42 @@ A hands-on interview exercise for Senior Software Engineers. This repository con
 ## Getting Started
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd practical-engineering-challenge
    ```
 
 2. **Create a new branch**
+
    ```bash
    git checkout -b interview/<your-name>
    ```
 
 3. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 4. **Build the project**
+
    ```bash
    npm run build
    ```
 
 5. **Run tests**
+
    ```bash
    npm test
    ```
 
 6. **Start the application**
+
    ```bash
    npm start
    ```
-   
+
    The server will start on `http://localhost:3000`
 
 ## Interview Tasks (20 minutes)
@@ -57,12 +63,13 @@ Complete the following tasks in order. Feel free to ask questions if anything is
    curl "http://localhost:3000/api/price/prod-001?discount=150"
    ```
 3. **Problem:** The endpoint returns a negative price when the discount is greater than 100%
-4. **Your Task:** 
+4. **Your Task:**
    - Fix the `calculateDiscount` function in `src/utils/pricing.ts` to validate discount percentages
    - Discount should be clamped between 0 and 100
    - Rebuild and test your fix
 
 **Acceptance Criteria:**
+
 - Discounts > 100 should be treated as 100
 - Discounts < 0 should be treated as 0
 - Valid discounts (0-100) should work correctly
@@ -73,12 +80,14 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 **Scenario:** The Lambda function needs to be configured for production readiness.
 
 **Your Task:**
+
 - Update `cdk/stacks/pricing-api-stack.ts` to make the following changes:
   1. Change the Lambda timeout from 30 seconds to 10 seconds (more appropriate for this simple API)
   2. Make the environment configurable by reading from `process.env.ENVIRONMENT` with a fallback to 'dev'
   3. Add a stack tag for "Project" with value "PricingAPI"
 
 **Acceptance Criteria:**
+
 - Lambda timeout is reduced to 10 seconds
 - Environment is read from environment variable
 - Stack includes the Project tag
@@ -89,12 +98,14 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 **Scenario:** The unit tests are incomplete and don't cover edge cases.
 
 **Your Task:**
+
 - Update `src/utils/pricing.test.ts` to add test cases for:
   1. Discount > 100 (should be clamped to 100)
   2. Negative discount (should be clamped to 0)
   3. 100% discount (should result in $0)
 
 **Acceptance Criteria:**
+
 - All new tests should pass
 - Tests should cover the edge cases mentioned
 - Run tests with: `npm test`
@@ -102,21 +113,25 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 ## API Endpoints
 
 ### Health Check
+
 ```bash
 GET http://localhost:3000/health
 ```
 
 ### Get Product Price
+
 ```bash
 GET http://localhost:3000/api/price/:productId?discount=<percentage>
 ```
 
 **Available Products:**
+
 - `prod-001`: Base price $100
 - `prod-002`: Base price $250
 - `prod-003`: Base price $500
 
 **Example:**
+
 ```bash
 curl "http://localhost:3000/api/price/prod-001?discount=10"
 ```
@@ -160,6 +175,7 @@ practical-engineering-challenge/
 ## Submission
 
 When you're done:
+
 1. Commit your changes: `git add . && git commit -m "Complete interview tasks"`
 2. Push your branch: `git push origin interview/<your-name>`
 3. Let the interviewer know you're finished

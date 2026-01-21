@@ -11,4 +11,7 @@ new PricingApiStack(app, 'PricingApiStack', {
     region: process.env.CDK_DEFAULT_REGION || 'us-east-1',
   },
   description: 'Pricing API Stack - Interview Challenge',
+  tags: {
+    'Project': 'PricingAPI'
+  }
 });
