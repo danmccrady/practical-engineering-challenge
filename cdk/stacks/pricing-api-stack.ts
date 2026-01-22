@@ -1,7 +1,7 @@
-import * as cdk from 'aws-cdk-lib';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-import * as apigateway from 'aws-cdk-lib/aws-apigateway';
-import { Construct } from 'constructs';
+import * as cdk from "aws-cdk-lib";
+import * as lambda from "aws-cdk-lib/aws-lambda";
+import * as apigateway from "aws-cdk-lib/aws-apigateway";
+import { Construct } from "constructs";
 
 export class PricingApiStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -9,13 +9,13 @@ export class PricingApiStack extends cdk.Stack {
 
     // Environment configuration
     // TODO: This should be configurable per environment (dev, staging, prod)
-    const environment = 'dev';
-    const timeout = 30; // seconds - could be optimized
+    const environment = "dev";
+    const timeout = 10; // seconds - could be optimized
 
     // Lambda function for pricing API
-    const pricingFunction = new lambda.Function(this, 'PricingFunction', {
+    const pricingFunction = new lambda.Function(this, "PricingFunction", {
       runtime: lambda.Runtime.NODEJS_20_X, // TODO: AWS CDK doesn't support Node.js 22 yet (as of 2024)
-      handler: 'index.handler',
+      handler: "index.handler",
       code: lambda.Code.fromInline(`
         exports.handler = async (event) => {
           const productId = event.pathParameters?.productId || 'unknown';
@@ -50,24 +50,24 @@ export class PricingApiStack extends cdk.Stack {
       `),
       timeout: cdk.Duration.seconds(timeout),
       environment: {
-        ENVIRONMENT: environment,
+        ENVIRONMENT: process.env.ENVIRONMENT ?? environment,
       },
     });
 
     // API Gateway
-    const api = new apigateway.RestApi(this, 'PricingApi', {
-      restApiName: 'Pricing Service',
-      description: 'API for product pricing with discounts',
+    const api = new apigateway.RestApi(this, "PricingApi", {
+      restApiName: "Pricing Service",
+      description: "API for product pricing with discounts",
     });
 
-    const products = api.root.addResource('products');
-    const product = products.addResource('{productId}');
-    product.addMethod('GET', new apigateway.LambdaIntegration(pricingFunction));
+    const products = api.root.addResource("products");
+    const product = products.addResource("{productId}");
+    product.addMethod("GET", new apigateway.LambdaIntegration(pricingFunction));
 
     // Outputs
-    new cdk.CfnOutput(this, 'ApiUrl', {
+    new cdk.CfnOutput(this, "ApiUrl", {
       value: api.url,
-      description: 'API Gateway URL',
+      description: "API Gateway URL",
     });
   }
 }
