@@ -12,3 +12,6 @@ new PricingApiStack(app, 'PricingApiStack', {
   },
   description: 'Pricing API Stack - Interview Challenge',
 });
+
+
+cdk.Tags.of(app).add("Project", "PricingAPI");
