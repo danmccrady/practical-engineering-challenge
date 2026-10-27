@@ -58,7 +58,22 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 - Valid discounts (0-100) should work correctly
 - The API should return the correct price for all cases
 
-### Task 2: Update CDK Configuration (5-6 minutes)
+### Task 2: Add Missing Test Cases (5-6 minutes)
+
+**Scenario:** The unit tests are incomplete and don't cover edge cases.
+
+**Your Task:**
+- Update `src/utils/pricing.test.ts` to add test cases for:
+  1. Discount > 100 (should be clamped to 100)
+  2. Negative discount (should be clamped to 0)
+  3. 100% discount (should result in $0)
+
+**Acceptance Criteria:**
+- All new tests should pass
+- Tests should cover the edge cases mentioned
+- Run tests with: `npm test`
+
+### Task 3: Update CDK Configuration (5-6 minutes)
 
 **Scenario:** The Lambda function needs to be configured for production readiness.
 
@@ -73,21 +88,6 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 - Environment is read from environment variable
 - Stack includes the Project tag
 - CDK synth should work: `npm run cdk:synth`
-
-### Task 3: Add Missing Test Cases (5-6 minutes)
-
-**Scenario:** The unit tests are incomplete and don't cover edge cases.
-
-**Your Task:**
-- Update `src/utils/pricing.test.ts` to add test cases for:
-  1. Discount > 100 (should be clamped to 100)
-  2. Negative discount (should be clamped to 0)
-  3. 100% discount (should result in $0)
-
-**Acceptance Criteria:**
-- All new tests should pass
-- Tests should cover the edge cases mentioned
-- Run tests with: `npm test`
 
 ## API Endpoints
 
