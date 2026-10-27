@@ -1,3 +1,4 @@
+import { describe, expect, it } from '@jest/globals';
 import { calculateDiscount } from './pricing';
 
 describe('calculateDiscount', () => {
