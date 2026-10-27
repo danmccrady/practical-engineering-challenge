@@ -21,22 +21,17 @@ A hands-on interview exercise for Senior Software Engineers. This repository con
    npm install
    ```
 
-3. **Build the project**
-   ```bash
-   npm run build
-   ```
-
-4. **Run tests**
+3. **Run tests**
    ```bash
    npm test
    ```
 
-5. **Start the application**
+4. **Start the application in watch mode**
    ```bash
-   npm start
+   npm run dev
    ```
-   
-   The server will start on `http://localhost:3000`
+
+   The server will start on `http://localhost:3000` and automatically restart whenever you change a file in `src/`.
 
 ## Interview Tasks (20 minutes)
 
@@ -46,7 +41,7 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 
 **Scenario:** The pricing discount calculation has a bug that allows invalid discount percentages.
 
-1. Run the application locally: `npm start`
+1. Run the application locally: `npm run dev` (auto-restarts on changes)
 2. Test the pricing endpoint:
    ```bash
    curl "http://localhost:3000/api/price/prod-001?discount=150"
@@ -55,7 +50,7 @@ Complete the following tasks in order. Feel free to ask questions if anything is
 4. **Your Task:** 
    - Fix the `calculateDiscount` function in `src/utils/pricing.ts` to validate discount percentages
    - Discount should be clamped between 0 and 100
-   - Rebuild and test your fix
+   - Test your fix (the dev server restarts automatically)
 
 **Acceptance Criteria:**
 - Discounts > 100 should be treated as 100
@@ -139,7 +134,7 @@ practical-engineering-challenge/
 
 - `npm run build` - Compile TypeScript to JavaScript
 - `npm start` - Start the application
-- `npm run dev` - Start with ts-node (development)
+- `npm run dev` - Start in watch mode (auto-restarts on changes)
 - `npm test` - Run tests
 - `npm run test:watch` - Run tests in watch mode
 - `npm run cdk:synth` - Synthesize CDK stack
