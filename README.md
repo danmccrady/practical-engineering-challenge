@@ -16,27 +16,22 @@ A hands-on interview exercise for Senior Software Engineers. This repository con
    cd practical-engineering-challenge
    ```
 
-2. **Create a new branch**
-   ```bash
-   git checkout -b interview/<your-name>
-   ```
-
-3. **Install dependencies**
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-4. **Build the project**
+3. **Build the project**
    ```bash
    npm run build
    ```
 
-5. **Run tests**
+4. **Run tests**
    ```bash
    npm test
    ```
 
-6. **Start the application**
+5. **Start the application**
    ```bash
    npm start
    ```
@@ -156,12 +151,5 @@ practical-engineering-challenge/
 - Make sure to test your changes before considering them complete
 - You can run tests in watch mode with `npm run test:watch` for faster feedback
 - If you get stuck, ask for help!
-
-## Submission
-
-When you're done:
-1. Commit your changes: `git add . && git commit -m "Complete interview tasks"`
-2. Push your branch: `git push origin interview/<your-name>`
-3. Let the interviewer know you're finished
 
 Good luck! 🚀

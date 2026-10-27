@@ -8,13 +8,12 @@ export class PricingApiStack extends cdk.Stack {
     super(scope, id, props);
 
     // Environment configuration
-    // TODO: This should be configurable per environment (dev, staging, prod)
     const environment = 'dev';
     const timeout = 30; // seconds - could be optimized
 
     // Lambda function for pricing API
     const pricingFunction = new lambda.Function(this, 'PricingFunction', {
-      runtime: lambda.Runtime.NODEJS_20_X, // TODO: AWS CDK doesn't support Node.js 22 yet (as of 2024)
+      runtime: lambda.Runtime.NODEJS_20_X,
       handler: 'index.handler',
       code: lambda.Code.fromInline(`
         exports.handler = async (event) => {

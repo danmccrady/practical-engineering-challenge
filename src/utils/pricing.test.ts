@@ -9,6 +9,4 @@ describe('calculateDiscount', () => {
   it('should handle 0% discount', () => {
     expect(calculateDiscount(100, 0)).toBe(100);
   });
-
-  // TODO: Add test for edge cases (discount > 100, negative discounts)
 });
