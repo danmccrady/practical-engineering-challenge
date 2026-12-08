@@ -40,7 +40,8 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "test-exclude": "^8.0.0"
+    "test-exclude": "^8.0.0",
+    "@aws-cdk/asset-node-proxy-agent-v6": "2.1.2"
   },
   "engines": {
     "node": ">=22.0.0"
